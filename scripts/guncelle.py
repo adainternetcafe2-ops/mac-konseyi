@@ -162,7 +162,8 @@ def calistir(yerel=None):
 
     # yaklaşan maçlar
     bugun = pd.Timestamp(os.environ.get('BUGUN') or datetime.now(TR).date())
-    fx = fx[fx.tarih >= bugun - pd.Timedelta(days=1)].sort_values(['tarih', 'saat'])
+    played = set(zip(gecmis.lig, gecmis.ev, gecmis.dep, gecmis.tarih))
+    fx = fx[(fx.tarih >= bugun) & ~pd.Series([k in played for k in zip(fx.lig, fx.ev, fx.dep, fx.tarih)], index=fx.index, dtype=bool)].sort_values(['tarih', 'saat'])
     maclar = []
     if len(fx):
         Ff = pd.DataFrame([d.ozellik(r.lig, r.ev, r.dep) for r in fx.itertuples()], columns=KOLON, index=fx.index)
