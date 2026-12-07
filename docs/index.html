@@ -78,8 +78,9 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('list').addEventListener('click',async e=>{const b=e.target.closest('.ask');if(!b)return;const m=D.maclar[+b.dataset.i];
   const kod='KONSEY:'+JSON.stringify({lig:m.lig_ad,tarih:m.tarih,ev:m.ev,dep:m.dep,o1:m.oran.o1,ox:m.oran.ox,o2:m.oran.o2,ou:m.oran.oust,oa:m.oran.oalt,
     not:`İstatistik modeli: 1 ${pc(m.model.p1)}, X ${pc(m.model.px)}, 2 ${pc(m.model.p2)}, KG Var ${pc(m.model.kg)}, 2.5 Üst ${pc(m.model.ust)}, beklenen gol ${m.model.xg1.toFixed(1)}-${m.model.xg2.toFixed(1)}.`});
-  try{await navigator.clipboard.writeText(kod);toast('Maç kopyalandı. Açılan sayfada “Maçı yapıştır” kutusuna yapıştırın.')}catch(_){toast('Kopyalanamadı; tarayıcı izin vermedi.')}
-  window.open(KONSEY,'_blank')});
+  const ad=s=>String(s).replace(/[^A-Za-z0-9 ]/g,'').trim().replace(/ +/g,'-');const od=x=>x?Math.round(x*100):0;
+  const h=['m',m.lig,m.tarih.slice(2).replace(/-/g,''),ad(m.ev),ad(m.dep),od(m.oran.o1),od(m.oran.ox),od(m.oran.o2),od(m.oran.oust),od(m.oran.oalt)].join('--');
+  window.open(KONSEY+'#'+h,'_blank');toast('Konsey sayfası açıldı, maç kendiliğinden yüklendi. “Konseyi topla”ya basın.')});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;$('sub').textContent=`Son güncelleme ${j.guncelleme} · ${j.maclar.length} yaklaşan maç`;if(!(sec in j.ligler)&&sec!=='hepsi')sec='T1';ciz()})
  .catch(()=>{$('sub').textContent='Veri henüz hazır değil; ilk güncelleme birkaç dakika sürer.'});
 }
