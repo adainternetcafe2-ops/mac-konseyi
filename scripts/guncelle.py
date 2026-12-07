@@ -148,6 +148,17 @@ def r3(x):
     return None if x is None or (isinstance(x, float) and not np.isfinite(x)) else round(float(x), 3)
 
 
+def tr_zaman(tarih, saat):
+    """football-data saatleri İngiltere saatidir; Türkiye saatine çevir."""
+    from zoneinfo import ZoneInfo
+    try:
+        h, mi = map(int, str(saat)[:5].split(':'))
+        dt = datetime(tarih.year, tarih.month, tarih.day, h, mi, tzinfo=ZoneInfo('Europe/London')).astimezone(ZoneInfo('Europe/Istanbul'))
+        return dt.strftime('%Y-%m-%d %H:%M')
+    except Exception:
+        return f'{tarih:%Y-%m-%d}'
+
+
 def calistir(yerel=None):
     gecmis, fx = veri_al(yerel)
     print('geçmiş maç:', len(gecmis), ' yaklaşan:', len(fx))
@@ -173,7 +184,7 @@ def calistir(yerel=None):
             p = olasilik(a, b)
             m = dict(id=f"{r.lig}-{r.tarih:%Y%m%d}-{r.ev}-{r.dep}".replace(' ', '_'), lig=r.lig, lig_ad=LIGLER[r.lig],
                      tarih=f'{r.tarih:%Y-%m-%d}', saat=str(r.saat)[:5] if str(r.saat) not in ('nan', '') else '',
-                     ev=r.ev, dep=r.dep, az_veri=bool(r.n < 5),
+                     ev=r.ev, dep=r.dep, tr=tr_zaman(r.tarih, r.saat), az_veri=bool(r.n < 5),
                      model={k: (r3(v) if k != 'skor' else v) for k, v in p.items()},
                      oran={k: r3(getattr(r, k)) for k in ('o1', 'ox', 'o2', 'oust', 'oalt')})
             maclar.append(m)
