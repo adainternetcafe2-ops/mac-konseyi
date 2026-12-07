@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maç Konseyi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f1,#0d1a12);--panel:light-dark(#fff,#13241a);--ink:light-dark(#102017,#e9f1ea);--mute:light-dark(#5b6b60,#93a79a);--line:light-dark(#dbe2dc,#24392b);--grass:#1f6b3a;--chalk:#f4f7f2;--acc:#ff7a1a;--h:#2f7de1;--d:#8a8f98;--a:#d9434e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:var(--grass);color:var(--chalk);padding:22px 0 0}
+h1{font-size:clamp(32px,4.4vw,46px)}
+.sub{opacity:.85;font-size:14px;margin:6px 0 16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+.tabs button{flex:none;border:0;background:#ffffff1f;color:var(--chalk);padding:12px 16px;border-radius:10px 10px 0 0;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.stats{display:flex;gap:26px;flex-wrap:wrap;padding:18px 0 8px}
+.kpi b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}.kpi span{font-size:13px;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding:12px 0 40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.meta{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.teams{font:700 22px/1.15 "Barlow Condensed",sans-serif;margin:6px 0 10px}
+.bar{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3em 3.4em;align-items:center;gap:8px;margin:5px 0;font-size:14px}
+.track{position:relative;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:7px}
+.mk{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.pct{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.od{text-align:right;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;font-size:13px}
+.tag{display:inline-block;background:#ff7a1a22;color:var(--acc);border-radius:6px;padding:2px 7px;font-weight:600;margin:2px 4px 0 0}
+.ask{border:1px solid var(--acc);background:none;color:var(--ink);border-radius:9px;padding:8px 12px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.note{font-size:13px;color:var(--mute);max-width:75ch;padding-bottom:30px}
+.empty{padding:30px 0;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Maç Konseyi</h1>
+  <div class="sub" id="sub">Yükleniyor…</div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+</div></header>
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="list" id="list"></div>
+  <p class="note">Tahminleri istatistik modeli yapar: takımların güç puanı (Elo) ve son maçlarda attığı/yediği goller. Siyah çizgi bahis şirketinin oranından çıkan olasılıktır. Turuncu etiket, modelin o seçeneği orandan daha olası gördüğünü gösterir; bu, kazanacağı anlamına gelmez. Geçmiş testlerde bu tür seçimler uzun vadede kaybettirdi. Yukarıdaki isabet sayıları bu sitenin kendi geçmiş tahminlerinden otomatik hesaplanır. Veriler football-data.co.uk sitesinden alınır, oranlar salı ve cuma günleri güncellenir.</p>
+</main>
+<div id="toast"></div>
+<script>
+{
+const KONSEY='https://claude.ai/artifact/KGqQMXRVTvfPjfdjMhpmWD';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pc=x=>x==null?'–':Math.round(x*100)+'%';
+let D=null,sec=localStorage.getItem('lig')||'T1';
+const toast=t=>{$('toast').textContent=t;$('toast').style.opacity=1;setTimeout(()=>$('toast').style.opacity=0,3500)};
+function piyasa(o){const r={};if(o.o1&&o.ox&&o.o2){const s=1/o.o1+1/o.ox+1/o.o2;r.p1=1/o.o1/s;r.px=1/o.ox/s;r.p2=1/o.o2/s}if(o.oust&&o.oalt){const s=1/o.oust+1/o.oalt;r.ust=1/o.oust/s}return r}
+const bar=(l,p,mk,od,c)=>`<div class="bar"><span>${l}</span><span class="track"><span class="fill" style="width:${(p*100).toFixed(1)}%;background:${c}"></span>${mk!=null?`<span class="mk" style="left:${(mk*100).toFixed(1)}%"></span>`:''}</span><span class="pct">${pc(p)}</span><span class="od">${od?od.toFixed(2):''}</span></div>`;
+function kart(m,i){const p=m.model,o=m.oran,mk=piyasa(o);
+  const deg=[['MS 1',p.p1,o.o1],['MS X',p.px,o.ox],['MS 2',p.p2,o.o2],['2.5 Üst',p.ust,o.oust],['2.5 Alt',1-p.ust,o.oalt]].filter(x=>x[2]&&x[1]*x[2]>1.05);
+  return `<article class="card"><div class="meta"><span>${esc(m.lig_ad)}</span><span>${esc(m.tarih)} ${esc(m.saat)}</span></div>
+  <div class="teams">${esc(m.ev)} – ${esc(m.dep)}</div>
+  ${bar('1',p.p1,mk.p1,o.o1,'var(--h)')}${bar('X',p.px,mk.px,o.ox,'var(--d)')}${bar('2',p.p2,mk.p2,o.o2,'var(--a)')}
+  ${bar('Üst',p.ust,mk.ust,o.oust,'var(--acc)')}${bar('KG',p.kg,null,null,'var(--grass)')}
+  <div class="foot"><span>Olası skor <b>${esc(p.skor)}</b> · xG ${p.xg1.toFixed(1)}–${p.xg2.toFixed(1)}${m.az_veri?' · <i>az veri</i>':''}<br>${deg.map(x=>`<span class="tag">${esc(x[0])}</span>`).join('')}</span>
+  <button class="ask" data-i="${i}">22 ajana sor</button></div></article>`}
+function ciz(){
+  $('tabs').innerHTML=[...Object.entries(D.ligler),['hepsi','Tümü']].map(([k,v])=>`<button role="tab" aria-selected="${k===sec}" data-k="${k}">${esc(v)}</button>`).join('');
+  const L=D.maclar.filter(m=>sec==='hepsi'||m.lig===sec);
+  $('list').innerHTML=L.length?L.map(m=>kart(m,D.maclar.indexOf(m))).join(''):'<div class="empty">Bu lig için yaklaşan maç yok. Oranlar salı ve cuma günleri eklenir.</div>';
+  const s=D.istatistik[sec];
+  $('stats').innerHTML=s&&s.n?`<div class="kpi"><b>${s.n}</b><span>sonuçlanan tahmin</span></div><div class="kpi"><b>%${Math.round(s.ms/s.n*100)}</b><span>MS isabet</span></div><div class="kpi"><b>%${Math.round(s.kg/s.n*100)}</b><span>KG isabet</span></div><div class="kpi"><b>%${Math.round(s.au/s.n*100)}</b><span>Alt/Üst isabet</span></div><div class="kpi"><b>${s.kar>=0?'+':''}${s.kar}</b><span>turuncu seçimler, 1'er birim (${s.bahis})</span></div>`:'<div class="kpi"><span>Henüz sonuçlanan tahmin yok; maçlar oynandıkça isabet burada birikir.</span></div>'}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.k;try{localStorage.setItem('lig',sec)}catch(_){}ciz()});
+$('list').addEventListener('click',async e=>{const b=e.target.closest('.ask');if(!b)return;const m=D.maclar[+b.dataset.i];
+  const kod='KONSEY:'+JSON.stringify({lig:m.lig_ad,tarih:m.tarih,ev:m.ev,dep:m.dep,o1:m.oran.o1,ox:m.oran.ox,o2:m.oran.o2,ou:m.oran.oust,oa:m.oran.oalt,
+    not:`İstatistik modeli: 1 ${pc(m.model.p1)}, X ${pc(m.model.px)}, 2 ${pc(m.model.p2)}, KG Var ${pc(m.model.kg)}, 2.5 Üst ${pc(m.model.ust)}, beklenen gol ${m.model.xg1.toFixed(1)}-${m.model.xg2.toFixed(1)}.`});
+  try{await navigator.clipboard.writeText(kod);toast('Maç kopyalandı. Açılan sayfada “Maçı yapıştır” kutusuna yapıştırın.')}catch(_){toast('Kopyalanamadı; tarayıcı izin vermedi.')}
+  window.open(KONSEY,'_blank')});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;$('sub').textContent=`Son güncelleme ${j.guncelleme} · ${j.maclar.length} yaklaşan maç`;if(!(sec in j.ligler)&&sec!=='hepsi')sec='T1';ciz()})
+ .catch(()=>{$('sub').textContent='Veri henüz hazır değil; ilk güncelleme birkaç dakika sürer.'});
+}
+</script>
+</body>
+</html>
