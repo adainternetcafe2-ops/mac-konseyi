@@ -62,7 +62,7 @@ function piyasa(o){const r={};if(o.o1&&o.ox&&o.o2){const s=1/o.o1+1/o.ox+1/o.o2;
 const bar=(l,p,mk,od,c)=>`<div class="bar"><span>${l}</span><span class="track"><span class="fill" style="width:${(p*100).toFixed(1)}%;background:${c}"></span>${mk!=null?`<span class="mk" style="left:${(mk*100).toFixed(1)}%"></span>`:''}</span><span class="pct">${pc(p)}</span><span class="od">${od?od.toFixed(2):''}</span></div>`;
 function kart(m,i){const p=m.model,o=m.oran,mk=piyasa(o);
   const deg=[['MS 1',p.p1,o.o1],['MS X',p.px,o.ox],['MS 2',p.p2,o.o2],['2.5 Üst',p.ust,o.oust],['2.5 Alt',1-p.ust,o.oalt]].filter(x=>x[2]&&x[1]*x[2]>1.05);
-  return `<article class="card"><div class="meta"><span>${esc(m.lig_ad)}</span><span>${esc(m.tarih)} ${esc(m.saat)}</span></div>
+  return `<article class="card"><div class="meta"><span>${esc(m.lig_ad)}</span><span>${esc(m.tr||(m.tarih+' '+m.saat))} (TR saati)</span></div>
   <div class="teams">${esc(m.ev)} – ${esc(m.dep)}</div>
   ${bar('1',p.p1,mk.p1,o.o1,'var(--h)')}${bar('X',p.px,mk.px,o.ox,'var(--d)')}${bar('2',p.p2,mk.p2,o.o2,'var(--a)')}
   ${bar('Üst',p.ust,mk.ust,o.oust,'var(--acc)')}${bar('KG',p.kg,null,null,'var(--grass)')}
