@@ -3,38 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Maç Konseyi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f5f1,#0d1a12);--panel:light-dark(#fff,#13241a);--ink:light-dark(#102017,#e9f1ea);--mute:light-dark(#5b6b60,#93a79a);--line:light-dark(#dbe2dc,#24392b);--grass:#1f6b3a;--chalk:#f4f7f2;--acc:#ff7a1a;--h:#2f7de1;--d:#8a8f98;--a:#d9434e}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f1,#0d1a12);--panel:light-dark(#fff,#13241a);--ink:light-dark(#102017,#e9f1ea);--mute:light-dark(#5b6b60,#93a79a);--line:light-dark(#dbe2dc,#24392b);--grass:#1f6b3a;--chalk:#f4f7f2;--acc:#ff7a1a;--h:#2f7de1;--d:#8a8f98;--a:#d9434e;--ok:#1d8a4a;--no:#c93a3a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
 header{background:var(--grass);color:var(--chalk);padding:22px 0 0}
-h1{font-size:clamp(32px,4.4vw,46px)}
+h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:28px;margin:26px 0 8px}
 .sub{opacity:.85;font-size:14px;margin:6px 0 16px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
-.tabs button{flex:none;border:0;background:#ffffff1f;color:var(--chalk);padding:12px 16px;border-radius:10px 10px 0 0;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:#ffffff1f;color:var(--chalk);padding:12px 14px;border-radius:10px 10px 0 0;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-.stats{display:flex;gap:26px;flex-wrap:wrap;padding:18px 0 8px}
-.kpi b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}.kpi span{font-size:13px;color:var(--mute)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding:12px 0 40px}
+.tabs small{opacity:.7;font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
+.panel p{margin:6px 0}
+.muted{color:var(--mute)}.small{font-size:13px}
+.one{width:100%;border-collapse:collapse;font-size:14px}
+.one td,.one th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.one td.n,.one th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.kpis{display:flex;gap:26px;flex-wrap:wrap;margin:8px 0}
+.kpi b{display:block;font:700 26px/1 "Barlow Condensed",sans-serif}.kpi span{font-size:13px;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;padding:4px 0 30px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
 .meta{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
-.teams{font:700 22px/1.15 "Barlow Condensed",sans-serif;margin:6px 0 10px}
+.teams{font:700 22px/1.15 "Barlow Condensed",sans-serif;margin:6px 0 8px}
 .bar{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3em 3.4em;align-items:center;gap:8px;margin:5px 0;font-size:14px}
 .track{position:relative;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
 .fill{position:absolute;inset:0 auto 0 0;border-radius:7px}
-.mk{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.mk{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
 .pct{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.od{text-align:right;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;font-size:13px}
-.tag{display:inline-block;background:#ff7a1a22;color:var(--acc);border-radius:6px;padding:2px 7px;font-weight:600;margin:2px 4px 0 0}
+.gol{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-weight:600;font-size:13px;margin:6px 6px 0 0}
+.tag.guclu{background:#1d8a4a22;color:var(--ok)}.tag.model{background:#2f7de122;color:var(--h)}
+.yorum{font-size:14px;margin:10px 0 0;line-height:1.5}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .ask{border:1px solid var(--acc);background:none;color:var(--ink);border-radius:9px;padding:8px 12px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}
-.note{font-size:13px;color:var(--mute);max-width:75ch;padding-bottom:30px}
-.empty{padding:30px 0;color:var(--mute)}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.empty{padding:20px 0;color:var(--mute)}
+details summary{cursor:pointer;font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -45,43 +57,76 @@ h1{font-size:clamp(32px,4.4vw,46px)}
   <div class="tabs" id="tabs" role="tablist"></div>
 </div></header>
 <main class="wrap">
-  <div class="stats" id="stats"></div>
+  <section class="panel" id="oneri"></section>
+  <section class="panel" id="karne"></section>
   <div class="list" id="list"></div>
-  <p class="note">Tahminleri istatistik modeli yapar: takımların güç puanı (Elo) ve son maçlarda attığı/yediği goller. Siyah çizgi bahis şirketinin oranından çıkan olasılıktır. Turuncu etiket, modelin o seçeneği orandan daha olası gördüğünü gösterir; bu, kazanacağı anlamına gelmez. Geçmiş testlerde bu tür seçimler uzun vadede kaybettirdi. Yukarıdaki isabet sayıları bu sitenin kendi geçmiş tahminlerinden otomatik hesaplanır. Veriler football-data.co.uk sitesinden alınır, oranlar salı ve cuma günleri güncellenir.</p>
+  <h2>Son biten maçlar</h2>
+  <div class="scroll"><table class="one" id="biten"></table></div>
+  <details class="panel small"><summary>Bu sayfa nasıl çalışıyor?</summary>
+    <p><b>Maçlar ve oranlar</b> iddaa.com bülteninden gelir: popüler ligler, Türkiye ligleri ve UEFA kupaları. Sayfa saatte bir civarı kendiliğinden güncellenir.</p>
+    <p><b>Piyasa</b> çubukları İddaa oranından, şirketin kesintisi çıkarılarak hesaplanan olasılıktır. <b>Siyah çizgi</b> güç puanı modelinin tahminidir: takımların ClubElo ölçeğindeki puanı (arşivden alınıp lig sonuçlarıyla güncellenir) farkından hesaplanır, farklı liglerden takımları da karşılaştırır.</p>
+    <p><b>Güçlü favori</b>: piyasa ve model aynı tarafı açık favori görüyor. <b>Model farkı</b>: model bir sonucu piyasadan en az 8 puan daha olası görüyor. Geçmiş testte ikisi de İddaa oranlarıyla zarar ettirdi (karne kutusuna bakın); etiketler kazanç garantisi değildir.</p>
+    <p>Yorumlar sayılardan kurallarla yazılır, yapay zekâ çağrılmaz. "22 ajana sor" bir maçı Claude'daki 22 ajanlı konseye gönderir (yalnızca o zaman Claude hakkı kullanılır).</p>
+  </details>
 </main>
-<div id="toast"></div>
 <script>
 {
 const KONSEY='https://claude.ai/artifact/KGqQMXRVTvfPjfdjMhpmWD';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pc=x=>x==null?'–':Math.round(x*100)+'%';
-let D=null,sec=localStorage.getItem('lig')||'T1';
-const toast=t=>{$('toast').textContent=t;$('toast').style.opacity=1;setTimeout(()=>$('toast').style.opacity=0,3500)};
-function piyasa(o){const r={};if(o.o1&&o.ox&&o.o2){const s=1/o.o1+1/o.ox+1/o.o2;r.p1=1/o.o1/s;r.px=1/o.ox/s;r.p2=1/o.o2/s}if(o.oust&&o.oalt){const s=1/o.oust+1/o.oalt;r.ust=1/o.oust/s}return r}
-const bar=(l,p,mk,od,c)=>`<div class="bar"><span>${l}</span><span class="track"><span class="fill" style="width:${(p*100).toFixed(1)}%;background:${c}"></span>${mk!=null?`<span class="mk" style="left:${(mk*100).toFixed(1)}%"></span>`:''}</span><span class="pct">${pc(p)}</span><span class="od">${od?od.toFixed(2):''}</span></div>`;
-function kart(m,i){const p=m.model,o=m.oran,mk=piyasa(o);
-  const deg=[['MS 1',p.p1,o.o1],['MS X',p.px,o.ox],['MS 2',p.p2,o.o2],['2.5 Üst',p.ust,o.oust],['2.5 Alt',1-p.ust,o.oalt]].filter(x=>x[2]&&x[1]*x[2]>1.05);
-  return `<article class="card"><div class="meta"><span>${esc(m.lig_ad)}</span><span>${esc(m.tr||(m.tarih+' '+m.saat))} (TR saati)</span></div>
+const saat=ts=>new Date(ts*1000).toLocaleString('tr',{timeZone:'Europe/Istanbul',weekday:'short',hour:'2-digit',minute:'2-digit'});
+let D=null,sec='Tümü';
+try{sec=localStorage.getItem('mk-sekme')||'Tümü'}catch(_){}
+const bar=(l,p,mk,od,c)=>`<div class="bar"><span>${l}</span><span class="track"><span class="fill" style="width:${(p*100).toFixed(1)}%;background:${c}"></span>${mk!=null?`<span class="mk" style="left:calc(${(mk*100).toFixed(1)}% - 1px)" title="Model ${pc(mk)}"></span>`:''}</span><span class="pct">${pc(p)}</span><span class="od">${od?od.toFixed(2):''}</span></div>`;
+const tr=s=>String(s).replace(/[şŞıİğĞüÜöÖçÇ]/g,c=>({ş:'s',Ş:'S',ı:'i',İ:'I',ğ:'g',Ğ:'G',ü:'u',Ü:'U',ö:'o',Ö:'O',ç:'c',Ç:'C'}[c]));
+const ad=s=>tr(s).replace(/[^A-Za-z0-9 ]/g,'').trim().replace(/ +/g,'-');
+function konseyLink(m){const od=x=>x?Math.round(x*100):0;const d=new Date(m.ts*1000);
+  const t=d.toLocaleDateString('sv',{timeZone:'Europe/Istanbul'}).slice(2).replace(/-/g,'');
+  const au=m.au||[0,0];
+  return KONSEY+'#'+['m',ad(m.lig).slice(0,24),t,ad(m.ev),ad(m.dep),od(m.ms[0]),od(m.ms[1]),od(m.ms[2]),od(au[1]),od(au[0])].join('--')}
+function kart(m){const p=m.olas,o=m.ms,e=m.elo,mp=e?e.model:[null,null,null];
+  const ust=m.au&&m.au[0]&&m.au[1]?(1/m.au[1])/(1/m.au[1]+1/m.au[0]):null, kg=m.kg&&m.kg[0]&&m.kg[1]?(1/m.kg[0])/(1/m.kg[0]+1/m.kg[1]):null;
+  return `<article class="card"><div class="meta"><span>${esc(m.lig)}</span><span>${esc(saat(m.ts))}</span></div>
   <div class="teams">${esc(m.ev)} – ${esc(m.dep)}</div>
-  ${bar('1',p.p1,mk.p1,o.o1,'var(--h)')}${bar('X',p.px,mk.px,o.ox,'var(--d)')}${bar('2',p.p2,mk.p2,o.o2,'var(--a)')}
-  ${bar('Üst',p.ust,mk.ust,o.oust,'var(--acc)')}${bar('KG',p.kg,null,null,'var(--grass)')}
-  <div class="foot"><span>Olası skor <b>${esc(p.skor)}</b> · xG ${p.xg1.toFixed(1)}–${p.xg2.toFixed(1)}${m.az_veri?' · <i>az veri</i>':''}<br>${deg.map(x=>`<span class="tag">${esc(x[0])}</span>`).join('')}</span>
-  <button class="ask" data-i="${i}">22 ajana sor</button></div></article>`}
-function ciz(){
-  $('tabs').innerHTML=[...Object.entries(D.ligler),['hepsi','Tümü']].map(([k,v])=>`<button role="tab" aria-selected="${k===sec}" data-k="${k}">${esc(v)}</button>`).join('');
-  const L=D.maclar.filter(m=>sec==='hepsi'||m.lig===sec);
-  $('list').innerHTML=L.length?L.map(m=>kart(m,D.maclar.indexOf(m))).join(''):'<div class="empty">Bu lig için yaklaşan maç yok. Oranlar salı ve cuma günleri eklenir.</div>';
-  const s=D.istatistik[sec];
-  $('stats').innerHTML=s&&s.n?`<div class="kpi"><b>${s.n}</b><span>sonuçlanan tahmin</span></div><div class="kpi"><b>%${Math.round(s.ms/s.n*100)}</b><span>MS isabet</span></div><div class="kpi"><b>%${Math.round(s.kg/s.n*100)}</b><span>KG isabet</span></div><div class="kpi"><b>%${Math.round(s.au/s.n*100)}</b><span>Alt/Üst isabet</span></div><div class="kpi"><b>${s.kar>=0?'+':''}${s.kar}</b><span>turuncu seçimler, 1'er birim (${s.bahis})</span></div>`:'<div class="kpi"><span>Henüz sonuçlanan tahmin yok; maçlar oynandıkça isabet burada birikir.</span></div>'}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.k;try{localStorage.setItem('lig',sec)}catch(_){}ciz()});
-$('list').addEventListener('click',async e=>{const b=e.target.closest('.ask');if(!b)return;const m=D.maclar[+b.dataset.i];
-  const kod='KONSEY:'+JSON.stringify({lig:m.lig_ad,tarih:m.tarih,ev:m.ev,dep:m.dep,o1:m.oran.o1,ox:m.oran.ox,o2:m.oran.o2,ou:m.oran.oust,oa:m.oran.oalt,
-    not:`İstatistik modeli: 1 ${pc(m.model.p1)}, X ${pc(m.model.px)}, 2 ${pc(m.model.p2)}, KG Var ${pc(m.model.kg)}, 2.5 Üst ${pc(m.model.ust)}, beklenen gol ${m.model.xg1.toFixed(1)}-${m.model.xg2.toFixed(1)}.`});
-  const ad=s=>String(s).replace(/[^A-Za-z0-9 ]/g,'').trim().replace(/ +/g,'-');const od=x=>x?Math.round(x*100):0;
-  const h=['m',m.lig,m.tarih.slice(2).replace(/-/g,''),ad(m.ev),ad(m.dep),od(m.oran.o1),od(m.oran.ox),od(m.oran.o2),od(m.oran.oust),od(m.oran.oalt)].join('--');
-  window.open(KONSEY+'#'+h,'_blank');toast('Konsey sayfası açıldı, maç kendiliğinden yüklendi. “Konseyi topla”ya basın.')});
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;$('sub').textContent=`Son güncelleme ${j.guncelleme} · ${j.maclar.length} yaklaşan maç`;if(!(sec in j.ligler)&&sec!=='hepsi')sec='T1';ciz()})
+  ${bar('1',p[0],mp[0],o[0],'var(--h)')}${bar('X',p[1],mp[1],o[1],'var(--d)')}${bar('2',p[2],mp[2],o[2],'var(--a)')}
+  <div class="gol"><span>2.5 Üst: İddaa ${pc(ust)}${m.benzer_ust!=null?` · benzer maçlar ${pc(m.benzer_ust)}`:''}</span><span>KG Var: İddaa ${pc(kg)}${m.benzer_kg!=null?` · benzer ${pc(m.benzer_kg)}`:''}</span></div>
+  ${(m.etiketler||[]).map(t=>`<span class="tag ${esc(t.tur)}">${esc(t.metin)}</span>`).join('')}
+  <p class="yorum">${esc(m.yorum)}</p>
+  <div class="foot"><span>${e?`Güç puanı ${e.ev} – ${e.dep}`:'Güç puanı yok'} · kesinti %${Math.round(m.marj*100)}</span>
+  <a class="ask" href="${esc(konseyLink(m))}" target="_blank" rel="noopener">22 ajana sor</a></div></article>`}
+function oneriCiz(L){const s=[];for(const m of L)for(const t of (m.etiketler||[]))s.push([m,t]);
+  s.sort((a,b)=>a[0].ts-b[0].ts);
+  $('oneri').innerHTML=`<h3 style="font-size:24px">Konseyin öne çıkardıkları</h3>
+  <p class="small muted">Etiket alan yaklaşan maçlar. Oranlar değişir; oynamadan önce İddaa'daki güncel oranı kontrol edin.</p>`+
+  (s.length?`<div class="scroll"><table class="one"><thead><tr><th>Saat</th><th>Maç</th><th>Seçim</th><th class="n">İddaa</th><th class="n">Piyasa</th><th class="n">Model</th></tr></thead><tbody>${s.map(([m,t])=>{
+    const i={'MS 1':0,'MS X':1,'MS 2':2}[t.sec];return `<tr><td>${esc(saat(m.ts))}</td><td>${esc(m.ev)} – ${esc(m.dep)}<br><span class="small muted">${esc(m.lig)}</span></td>
+    <td><span class="tag ${esc(t.tur)}">${esc(t.metin)}</span></td><td class="n">${i!=null?m.ms[i].toFixed(2):''}</td><td class="n">${i!=null?pc(m.olas[i]):''}</td><td class="n">${i!=null&&m.elo?pc(m.elo.model[i]):'–'}</td></tr>`}).join('')}</tbody></table></div>`
+   :'<p class="empty">Bu sekmede şu an etiket alan maç yok.</p>')}
+function karneCiz(){const k=D.karne,T=D.test,e=k.etiket;const sat=(ad,t)=>{const v=e[t],b=T[t];
+  return `<tr><td>${ad}</td><td class="n">${v.n?`${v.n} · %${Math.round(v.tut/v.n*100)} · <span class="${v.kar>=0?'ok':'no'}">${v.kar>=0?'+':''}${v.kar.toFixed(1)} birim</span>`:'henüz yok'}</td>
+  <td class="n">${b.n} · %${Math.round(b.tut*100)} · <span class="no">%${Math.round(b.roi*100)}</span></td></tr>`};
+  $('karne').innerHTML=`<h3 style="font-size:24px">Karne</h3>
+  <div class="kpis"><div class="kpi"><b>${k.ms_n?`%${Math.round(k.piyasa_dogru/k.ms_n*100)}`:'–'}</b><span>piyasa favorisi tuttu (${k.ms_n} maç)</span></div>
+  <div class="kpi"><b>${k.model_n?`%${Math.round(k.model_dogru/k.model_n*100)}`:'–'}</b><span>model favorisi tuttu (${k.model_n} maç)</span></div></div>
+  <div class="scroll"><table class="one"><thead><tr><th>Etiket</th><th class="n">Bu sitede: seçim · tuttu · 1'er birim</th><th class="n">Geriye dönük test: seçim · tuttu · getiri</th></tr></thead>
+  <tbody>${sat('Güçlü favori','guclu')}${sat('Model farkı','model')}</tbody></table></div>
+  <p class="small muted">Geriye dönük test: 1.950 maç, İddaa oranlarıyla. İddaa ortalama %21 kesinti aldığı için tutma oranı yüksek olsa bile getiri eksi çıkıyor.</p>`}
+function bitenCiz(){const B=(D.biten||[]).slice().reverse().filter(m=>sec==='Tümü'||m.grup===sec).slice(0,30);
+  $('biten').innerHTML=B.length?`<thead><tr><th>Maç</th><th class="n">Skor</th><th>Piyasa favorisi</th><th>Etiketler</th></tr></thead><tbody>${B.map(m=>{const s=m.skor.ms,y=s[0]>s[1]?0:s[0]===s[1]?1:2,f=m.olas.indexOf(Math.max(...m.olas));
+   const tt=t=>{const e=s[0],d=s[1];return {'MS 1':e>d,'MS X':e===d,'MS 2':e<d}[t.sec]};
+   return `<tr><td>${esc(m.ev)} – ${esc(m.dep)}<br><span class="small muted">${esc(m.lig)} · ${esc(saat(m.ts))}</span></td><td class="n"><b>${s[0]}-${s[1]}</b></td>
+   <td>${'1X2'[f]} ${f===y?'<span class="ok">✓</span>':'<span class="no">✗</span>'}</td><td>${(m.etiketler||[]).map(t=>`${esc(t.metin)} ${tt(t)?'<span class="ok">✓</span>':'<span class="no">✗</span>'}`).join('<br>')||'<span class="muted">—</span>'}</td></tr>`}).join('')}</tbody>`
+   :'<tbody><tr><td class="muted">Henüz sonuçlanan maç yok.</td></tr></tbody>'}
+function ciz(){const say=g=>D.maclar.filter(m=>g==='Tümü'||m.grup===g).length;
+  $('tabs').innerHTML=['Tümü',...D.gruplar].map(g=>`<button role="tab" aria-selected="${g===sec}" data-g="${esc(g)}">${esc(g)} <small>${say(g)}</small></button>`).join('');
+  const L=D.maclar.filter(m=>sec==='Tümü'||m.grup===sec).sort((a,b)=>a.ts-b.ts);
+  oneriCiz(L);
+  $('list').innerHTML=L.length?L.map(kart).join(''):'<div class="empty">Bu sekmede bugün ve yarın için maç yok.</div>';
+  bitenCiz()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=b.dataset.g;try{localStorage.setItem('mk-sekme',sec)}catch(_){}ciz()});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;if(sec!=='Tümü'&&!D.gruplar.includes(sec))sec='Tümü';
+  $('sub').textContent=`Son güncelleme ${j.guncelleme} · ${j.maclar.length} maç (bugün ve yarın)`;karneCiz();ciz()})
  .catch(()=>{$('sub').textContent='Veri henüz hazır değil; ilk güncelleme birkaç dakika sürer.'});
 }
 </script>
