@@ -198,7 +198,7 @@ def etiket_ve_yorum(m: dict) -> None:
             etiketler.append({"tur": "guclu", "sec": adlar[i], "metin": f"Güçlü favori: {adlar[i]}"})
             yorum.append(f"{adlar[i]} hem piyasada hem modelde açık favori; tutma ihtimali yüksek ama oran ({m['ms'][i]:.2f}) düşük.")
     else:
-        yorum.append("Takımlardan biri güç puanı arşivinde bulunamadı; model tahmini yok.")
+        yorum.append("Takımlardan birinin güncel güç puanı yok; model tahmini yapılmadı.")
         if p[i] >= 0.62:
             etiketler.append({"tur": "guclu", "sec": adlar[i], "metin": f"Güçlü favori: {adlar[i]}"})
     # Not: "geçmişte benzer maçlar"a dayalı Alt/Üst ve KG etiketleri 1.950 maçlık testte ters çalıştı
@@ -253,7 +253,7 @@ def karne(arsiv: list[dict]) -> dict:
 
 
 # 1.950 maçlık geriye dönük test (Bahis Analiz kaydı, Aralık 2026), İddaa oranlarıyla 1'er birim
-TEST = {"guclu": {"n": 309, "tut": 0.702, "roi": -0.167}, "model": {"n": 101, "tut": 0.337, "roi": -0.097}}
+TEST = {"guclu": {"n": 311, "tut": 0.707, "roi": -0.161}, "model": {"n": 88, "tut": 0.364, "roi": -0.009}}
 
 
 def main() -> None:
@@ -271,6 +271,9 @@ def main() -> None:
         m["grup"] = grup(m["lig"])
         G.analiz(m, arsiv_v)
         h, a = takim_bul(m["ev"], adlar, normlar), takim_bul(m["dep"], adlar, normlar)
+        eski = pd.Timestamp(datetime.now(TR).date()) - pd.Timedelta(days=150)
+        if h and a and (tablo[h][1] < eski or tablo[a][1] < eski):  # 5 aydan eski puan: güvenilmez
+            h = a = None
         if h and a and h != a:
             eh, ea = tablo[h][0], tablo[a][0]
             mp = olasilik(eh - ea)
