@@ -300,7 +300,7 @@ def main() -> None:
     simdi = time.time()
     for m in maclar:
         if m["ts"] > simdi:  # sadece başlamamış maçların tahmini güncellenir
-            arsiv[m["id"]] = {**arsiv.get(m["id"], {}), **m}
+            arsiv[m["id"]] = m  # en güncel tahmin (eski alanlar taşınmasın)
     son3 = [m for m in arsiv.values() if simdi - 3 * 86400 < m["ts"] < simdi]
     G.sonuclari_ekle(son3)
     arsiv_l = sorted(arsiv.values(), key=lambda m: m["ts"])[-6000:]
